@@ -1,0 +1,2864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>《空城計》讀寫小作家特訓營</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base tokens adapted with warm rice-paper, vermilion, golden-yellow & Kongming sweater blue */
+      --background: #f7f1e3;
+      --surface-container-low: #efe6d5;
+      --surface-container: #e6dac3;
+      --surface-container-high: #dccbb0;
+      --surface-paper: #fcf8ef;
+
+      /* Ink */
+      --on-surface: #221c16;
+      --on-surface-variant: #574d42;
+
+      /* Rules & borders */
+      --outline: #2b231b;
+      --outline-variant: #cbbda6;
+
+      /* Accents: Vermilion (朱紅), Golden Ochre/Yellow (金黃), Kongming Blue (孔明青藍) */
+      --primary: #b03324;
+      --primary-hover: #91271a;
+      --on-primary: #fffaf2;
+      --primary-container: #fae5df;
+      --on-primary-container: #7d1f14;
+
+      --secondary: #8c5a0b;
+      --gold-fill: #f4d274;
+      --gold-soft: #f9ecc4;
+      --on-gold: #2b200d;
+
+      --tertiary: #2b547e;
+      --tertiary-hover: #1f3f61;
+      --on-tertiary: #f7fafc;
+      --tertiary-container: #e2ecf5;
+      --on-tertiary-container: #183552;
+
+      /* Semantic */
+      --positive: #2b6844;
+      --positive-container: #e1f0e6;
+      --on-positive-container: #1b472d;
+      --warning: #995f08;
+      --error: #a62626;
+      --on-error: #fffaf2;
+
+      /* Data & series tokens */
+      --data-1: #b03324;
+      --data-2: #8c5a0b;
+      --data-3: #2b547e;
+      --data-4: #2b6844;
+      --data-context: #b5a68f;
+
+      /* Q-version Kongming Teacher illustration tokens */
+      --svg-skin: #f7d9bd;
+      --svg-skin-shadow: #e3bc98;
+      --svg-hair: #241e19;
+      --svg-hat: #2b547e;
+      --svg-hat-trim: #f4d274;
+      --svg-sweater: #35679b;
+      --svg-sweater-shade: #254a73;
+      --svg-shirt: #fcf8ef;
+      --svg-glasses: #b88420;
+      --svg-fan: #fffdf7;
+      --svg-fan-rib: #9e7b47;
+      --svg-blush: #e89b8e;
+
+      /* Focus */
+      --focus: #b03324;
+
+      /* Typography */
+      --font-headline: 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool + friendly Grade 6 readability) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Touch targets & radii */
+      --touch-min: 2.875rem;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --rule-sumi-left: 3px solid var(--outline);
+      --rule-sumi: 1.5px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --shadow-card: 0 3px 0 var(--outline-variant);
+      --shadow-tactile: 0 3px 0 var(--outline);
+      --shadow-soft: 0 6px 18px rgb(34 28 22 / 0.07);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    p { margin: 0; }
+
+    .mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Vertical Cinnabar Seal Stamp (Hanko) */
+    .seal-stamp {
+      display: inline-block;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background-color: var(--primary-container);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      line-height: 1.25;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      border-radius: var(--rounded);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    /* Header & Hero */
+    .camp-hero {
+      background-color: var(--surface-paper);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-tactile);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--gold-fill);
+      color: var(--on-gold);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-goal-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .goal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 1.5px solid var(--outline);
+    }
+    .goal-pill.vermilion {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .goal-pill.gold {
+      background-color: var(--gold-soft);
+      color: var(--on-gold);
+    }
+    .goal-pill.blue {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Kongming Teacher Guide Card */
+    .teacher-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-left: 5px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .teacher-avatar {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--gold-soft);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+    }
+
+    .teacher-avatar.hero-size {
+      width: 112px;
+      height: 112px;
+    }
+
+    .teacher-bubble {
+      flex: 1;
+    }
+
+    .teacher-name {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-tertiary);
+      background-color: var(--tertiary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+
+    .teacher-text {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* Stage Progress Navigation Bar */
+    .stage-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stage-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: var(--touch-min);
+      padding: var(--space-md);
+      background-color: var(--surface-paper);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .stage-nav-btn:hover {
+      background-color: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+    .stage-nav-btn.is-done {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    .stage-nav-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stage-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .stage-nav-btn.is-done .stage-badge {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .stage-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stage-nav-btn.is-done .stage-status {
+      color: var(--on-positive-container);
+    }
+
+    .stage-nav-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Section Containers */
+    .stage-section {
+      background-color: var(--surface-paper);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-soft);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-md);
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .stage-label-tag {
+      display: inline-block;
+      background-color: var(--gold-fill);
+      color: var(--on-gold);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .stage-title {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+    }
+
+    .stage-desc {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      max-width: 65ch;
+    }
+
+    /* Washi Card (Kiln signature treatment) */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card.vermilion-spine {
+      border-left-color: var(--primary);
+    }
+    .washi-card.gold-spine {
+      border-left-color: var(--secondary);
+      background-color: var(--gold-soft);
+    }
+    .washi-card.blue-spine {
+      border-left-color: var(--tertiary);
+    }
+
+    /* Buttons (Large, clear, tablet touch friendly) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: var(--touch-min);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-tactile);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-gold {
+      background-color: var(--gold-fill);
+      color: var(--on-gold);
+      box-shadow: var(--shadow-tactile);
+    }
+    .btn-gold:hover {
+      background-color: var(--gold-soft);
+    }
+    .btn-blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-tactile);
+    }
+    .btn-blue:hover {
+      background-color: var(--tertiary-hover);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-sm {
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Subsection headings */
+    .sub-block-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .sub-block-title h3 {
+      font-size: 1.1875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* =========================
+       STAGE 1: 火眼金睛
+       ========================= */
+    .clue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .clue-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .clue-card.solved-internal {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .clue-card.solved-external {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .clue-quote {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .clue-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    .clue-choice-btn {
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-paper);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .clue-choice-btn:hover {
+      background-color: var(--gold-soft);
+    }
+    .clue-choice-btn.is-wrong {
+      background-color: var(--primary-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .clue-choice-btn.is-correct-internal {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary);
+    }
+    .clue-choice-btn.is-correct-external {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .clue-feedback {
+      font-size: 0.875rem;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-paper);
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+
+    /* Strategy summary 2-column */
+    .strategy-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .strategy-pillar {
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      background-color: var(--surface-paper);
+    }
+    .strategy-pillar.internal {
+      border-top: 6px solid var(--tertiary);
+    }
+    .strategy-pillar.external {
+      border-top: 6px solid var(--primary);
+    }
+    .strategy-pillar h4 {
+      font-size: 1.0625rem;
+      margin-bottom: var(--space-xs);
+    }
+    .strategy-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.92rem;
+    }
+
+    /* Character contrast arena */
+    .scene-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .scene-tab {
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .scene-tab.active {
+      background-color: var(--gold-fill);
+      color: var(--on-gold);
+      box-shadow: var(--shadow-tactile);
+    }
+
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .char-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .char-card:hover {
+      background-color: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+    .char-card.active {
+      background-color: var(--surface-paper);
+      box-shadow: var(--shadow-tactile);
+      border-color: var(--primary);
+    }
+
+    .char-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .char-name {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .mood-badge {
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 1px solid var(--outline);
+    }
+    .mood-panic {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .mood-calm {
+      background-color: var(--gold-fill);
+      color: var(--on-gold);
+    }
+    .mood-doubt {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .contrast-insight {
+      margin-top: var(--space-md);
+      background-color: var(--gold-soft);
+      border: var(--rule-sumi);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* =========================
+       STAGE 2: 句子魔法師
+       ========================= */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .magic-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      box-shadow: var(--shadow-card);
+    }
+    .magic-card:hover {
+      transform: translateY(-2px);
+    }
+    .magic-card.is-flipped {
+      background-color: var(--gold-soft);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-tactile);
+    }
+
+    .magic-badge {
+      display: inline-block;
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--outline);
+    }
+    .magic-badge.plain {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .magic-badge.upgraded {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .magic-sentence {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    .magic-sentence strong {
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .magic-tip {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* Sentence Builders */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .builder-panel {
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .preset-btn {
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background-color: var(--surface-paper);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background-color: var(--gold-fill);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-paper);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+    .text-input {
+      min-height: var(--touch-min);
+    }
+    .text-area {
+      resize: vertical;
+    }
+
+    .preview-scroll {
+      background-color: var(--surface-paper);
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       STAGE 3: 靈感百寶箱
+       ========================= */
+    .outline-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .outline-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .para-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .para-card.is-target {
+      background-color: var(--gold-soft);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-tactile);
+    }
+
+    .para-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .para-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .para-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .para-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .target-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background-color: var(--surface-paper);
+      cursor: pointer;
+      min-height: 2.5rem;
+    }
+    .para-card.is-target .target-pill {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Word Bank Sidebar */
+    .word-bank-panel {
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-top: 6px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .target-selector-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .target-seg-btn {
+      min-height: 2.75rem;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-paper);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .target-seg-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .bank-group-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .word-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .word-chip {
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-paper);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .word-chip:hover {
+      background-color: var(--gold-fill);
+      transform: translateY(-1px);
+    }
+    .word-chip.phrase {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .inline-toast {
+      min-height: 1.75rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--positive);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* =========================
+       STAGE 4: 小小作家誕生
+       ========================= */
+    .writer-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .metric-tile.gold { border-left-color: var(--secondary); }
+    .metric-tile.blue { border-left-color: var(--tertiary); }
+
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .writer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .editor-sheet {
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .punct-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .punct-btn {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0 var(--space-sm);
+      background-color: var(--surface-paper);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .punct-btn:hover {
+      background-color: var(--gold-fill);
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 360px;
+      padding: var(--space-lg);
+      background-color: var(--surface-paper);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-size: 1.0625rem;
+      line-height: 1.9;
+      resize: vertical;
+    }
+
+    .writer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Checklist & Reference Sidebar */
+    .checklist-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .check-item-btn {
+      width: 100%;
+      min-height: 3.5rem;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-paper);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item-btn:hover {
+      background-color: var(--gold-soft);
+    }
+    .check-item-btn[aria-pressed="true"] {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    .check-box-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border: 2px solid var(--outline);
+      border-radius: 4px;
+      background-color: var(--surface-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      font-weight: 900;
+      color: var(--on-primary);
+    }
+    .check-item-btn[aria-pressed="true"] .check-box-icon {
+      background-color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .master-seal-banner {
+      background-color: var(--primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .outline-preview-box {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .source-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .camp-hero,
+      .strategy-board,
+      .builder-grid,
+      .outline-workspace,
+      .writer-layout {
+        grid-template-columns: 1fr;
+      }
+      .stage-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .stage-section {
+        padding: var(--space-md);
+      }
+      .stage-nav {
+        grid-template-columns: 1fr;
+      }
+      .writer-metrics {
+        grid-template-columns: 1fr;
+      }
+      .clue-actions {
+        grid-template-columns: 1fr;
+      }
+      .hero-title-row {
+        flex-direction: column;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO / HEADER -->
+    <header class="camp-hero">
+      <div>
+        <div class="hero-title-row">
+          <div class="seal-stamp" aria-hidden="true">六上・第九課</div>
+          <div>
+            <div class="hero-kicker">國小六年級國語｜三國讀寫特訓營</div>
+            <h1 class="hero-title">《空城計》讀寫小作家特訓營</h1>
+            <p class="hero-subtitle">從羅貫中《三國演義》的智慧策略出發，破解人物神態對比、修練假設與設問句型，寫出專屬你的《一則故事的省思》。</p>
+            <div class="hero-goal-strip">
+              <span class="goal-pill vermilion">寫作目標：《一則故事的省思》</span>
+              <span class="goal-pill gold">四大闖關任務</span>
+              <span class="goal-pill blue">自動雲端存檔</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q版孔明老師導師框 -->
+      <div class="teacher-box" aria-live="polite">
+        <div class="teacher-avatar hero-size" aria-hidden="true">
+          <!-- Custom SVG: Q版孔明老師（戴眼鏡、穿藍色針織衫、手持小羽扇） -->
+          <svg viewBox="0 0 120 120" width="98" height="98" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Blue knit cardigan shoulders & torso -->
+            <path d="M22 114 C22 86, 36 78, 60 78 C84 78, 98 86, 98 114 Z" fill="var(--svg-sweater)" stroke="var(--outline)" stroke-width="2.5"/>
+            <!-- Cardigan knit ribs & collar -->
+            <path d="M46 78 L60 108 L74 78 Z" fill="var(--svg-shirt)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="60" y1="88" x2="60" y2="114" stroke="var(--svg-sweater-shade)" stroke-width="2.5"/>
+            <circle cx="56" cy="98" r="2.2" fill="var(--svg-hat-trim)"/>
+            <circle cx="56" cy="107" r="2.2" fill="var(--svg-hat-trim)"/>
+            <!-- Knit texture lines -->
+            <line x1="34" y1="94" x2="34" y2="112" stroke="var(--svg-sweater-shade)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="41" y1="90" x2="41" y2="112" stroke="var(--svg-sweater-shade)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="79" y1="90" x2="79" y2="112" stroke="var(--svg-sweater-shade)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="86" y1="94" x2="86" y2="112" stroke="var(--svg-sweater-shade)" stroke-width="2" stroke-linecap="round"/>
+            <!-- Neck -->
+            <rect x="52" y="70" width="16" height="12" rx="5" fill="var(--svg-skin-shadow)"/>
+            <!-- Ears -->
+            <circle cx="33" cy="54" r="6" fill="var(--svg-skin)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="87" cy="54" r="6" fill="var(--svg-skin)" stroke="var(--outline)" stroke-width="2"/>
+            <!-- Face -->
+            <rect x="35" y="29" width="50" height="46" rx="22" fill="var(--svg-skin)" stroke="var(--outline)" stroke-width="2.5"/>
+            <!-- Hair & Classical Lun-Jin Cap (綸巾) -->
+            <path d="M35 44 C35 28, 45 22, 60 22 C75 22, 85 28, 85 44 C78 36, 42 36, 35 44 Z" fill="var(--svg-hair)"/>
+            <path d="M37 32 C37 16, 48 11, 60 11 C72 11, 83 16, 83 32 Z" fill="var(--svg-hat)" stroke="var(--outline)" stroke-width="2.5"/>
+            <rect x="36" y="28" width="48" height="6" rx="3" fill="var(--svg-hat-trim)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="60" cy="21" r="4.5" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.8"/>
+            <!-- Cheeks -->
+            <ellipse cx="44" cy="59" rx="4.5" ry="2.5" fill="var(--svg-blush)"/>
+            <ellipse cx="76" cy="59" rx="4.5" ry="2.5" fill="var(--svg-blush)"/>
+            <!-- Eyes & Glasses -->
+            <circle cx="48" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="72" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="48" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <circle cx="72" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <line x1="56.5" y1="51" x2="63.5" y2="51" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <!-- Gentle smile & neat little goatee -->
+            <path d="M54 63 Q60 68 66 63" fill="none" stroke="var(--outline)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M57 74 L60 79 L63 74" fill="var(--svg-hair)"/>
+            <!-- Small Feather Fan held on right -->
+            <g transform="translate(82, 72) rotate(16)">
+              <path d="M12 0 C22 2, 26 16, 18 28 C12 34, 4 30, 4 18 C4 8, 8 2, 12 0 Z" fill="var(--svg-fan)" stroke="var(--outline)" stroke-width="2"/>
+              <path d="M12 4 L12 36" stroke="var(--svg-fan-rib)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M12 14 L19 11 M12 20 L19 18 M12 17 L6 14" stroke="var(--outline-variant)" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="teacher-bubble">
+          <span class="teacher-name">孔明老師說</span>
+          <p class="teacher-text" id="hero-teacher-msg">同學你好！我是孔明老師。今天我們要用「四道寫作關卡」，把我在西城縣化險為夷的秘訣，變成你的高分好作文！</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4-STAGE NAVIGATION & PROGRESS -->
+    <nav class="stage-nav" aria-label="特訓營四關卡導覽">
+      <a class="stage-nav-btn" href="#stage-1" id="nav-stage-1">
+        <div class="stage-nav-top">
+          <span class="stage-badge">關卡 01</span>
+          <span class="stage-status" id="status-stage-1">線索 0 / 6</span>
+        </div>
+        <span class="stage-nav-title">火眼金睛：讀寫偵探</span>
+      </a>
+      <a class="stage-nav-btn" href="#stage-2" id="nav-stage-2">
+        <div class="stage-nav-top">
+          <span class="stage-badge">關卡 02</span>
+          <span class="stage-status" id="status-stage-2">翻牌 0 / 4</span>
+        </div>
+        <span class="stage-nav-title">句子魔法師：句型仿作</span>
+      </a>
+      <a class="stage-nav-btn" href="#stage-3" id="nav-stage-3">
+        <div class="stage-nav-top">
+          <span class="stage-badge">關卡 03</span>
+          <span class="stage-status" id="status-stage-3">大綱 0 / 4 段</span>
+        </div>
+        <span class="stage-nav-title">靈感百寶箱：寫作大綱</span>
+      </a>
+      <a class="stage-nav-btn" href="#stage-4" id="nav-stage-4">
+        <div class="stage-nav-top">
+          <span class="stage-badge">關卡 04</span>
+          <span class="stage-status" id="status-stage-4">0 字・自評 0 / 3</span>
+        </div>
+        <span class="stage-nav-title">小小作家誕生：實作檢核</span>
+      </a>
+    </nav>
+
+    <!-- =====================================
+         關卡一【火眼金睛】：課文讀寫亮點偵探
+         ===================================== -->
+    <section class="stage-section" id="stage-1">
+      <div class="stage-header">
+        <div>
+          <span class="stage-label-tag">關卡一｜火眼金睛</span>
+          <h2 class="stage-title">課文讀寫亮點偵探：拆解「空城計」雙重策略</h2>
+          <p class="stage-desc">街亭失守後，司馬懿率領十五萬大軍蜂擁而來，城中只剩兩千五百名士兵。點擊下方課文線索，分辨孔明如何「對內穩定軍心」與「對外故布疑陣」。</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="revealAllClues()">查看全部策略解析</button>
+      </div>
+
+      <div class="teacher-box">
+        <div class="teacher-avatar" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="70" height="70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 114 C22 86, 36 78, 60 78 C84 78, 98 86, 98 114 Z" fill="var(--svg-sweater)" stroke="var(--outline)" stroke-width="2.5"/>
+            <path d="M46 78 L60 108 L74 78 Z" fill="var(--svg-shirt)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="35" y="29" width="50" height="46" rx="22" fill="var(--svg-skin)" stroke="var(--outline)" stroke-width="2.5"/>
+            <path d="M37 32 C37 16, 48 11, 60 11 C72 11, 83 16, 83 32 Z" fill="var(--svg-hat)" stroke="var(--outline)" stroke-width="2.5"/>
+            <rect x="36" y="28" width="48" height="6" rx="3" fill="var(--svg-hat-trim)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="48" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="72" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="48" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <circle cx="72" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <line x1="56.5" y1="51" x2="63.5" y2="51" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <path d="M54 63 Q60 68 66 63" fill="none" stroke="var(--outline)" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="teacher-bubble">
+          <span class="teacher-name">孔明老師提示</span>
+          <p class="teacher-text" id="stage1-teacher-msg">敵我兵力相差六十倍！如果只靠外表裝鎮定，城裡的士兵一定會先亂成一團。快找找看哪些命令是「安內」，哪些計畫是「疑敵」？</p>
+        </div>
+      </div>
+
+      <!-- 1A: 課文線索分類偵探 -->
+      <div>
+        <div class="sub-block-title">
+          <h3><span class="step-chip">任務 1A</span> 課文線索配對：點擊分辨「對內」與「對外」策略</h3>
+          <span class="goal-pill gold" id="clue-counter">已破解 0 / 6 條線索</span>
+        </div>
+
+        <div class="clue-grid" id="clue-grid"></div>
+
+        <div class="strategy-board">
+          <div class="strategy-pillar internal">
+            <h4>對內穩定軍心（安定組織）</h4>
+            <p class="para-hint">避免軍心渙散、洩漏虛實，讓城內井然有序。</p>
+            <ul class="strategy-list" id="list-internal">
+              <li class="para-hint">完成配對後，這裡會收錄「對內穩定軍心」的三大軍令。</li>
+            </ul>
+          </div>
+          <div class="strategy-pillar external">
+            <h4>對外故布疑陣（心理作戰）</h4>
+            <p class="para-hint">反其道而行，讓謹慎多疑的司馬懿相信城內必有伏兵。</p>
+            <ul class="strategy-list" id="list-external">
+              <li class="para-hint">完成配對後，這裡會收錄「對外故布疑陣」的三大妙招。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: 人物神態與情緒對比 -->
+      <div>
+        <div class="sub-block-title">
+          <h3><span class="step-chip">任務 1B</span> 人物神態對比擂台：誰驚慌失措？誰氣定神閒？</h3>
+        </div>
+        <div class="scene-tabs" role="tablist" aria-label="情節階段切換">
+          <button type="button" class="scene-tab active" onclick="setContrastScene('crisis', this)">階段一：大軍逼近時</button>
+          <button type="button" class="scene-tab" onclick="setContrastScene('confront', this)">階段二：空城對峙時</button>
+          <button type="button" class="scene-tab" onclick="setContrastScene('retreat', this)">階段三：魏軍撤退後</button>
+        </div>
+        <div class="contrast-grid" id="contrast-grid"></div>
+        <div class="contrast-insight" id="contrast-insight"></div>
+      </div>
+
+      <div class="writer-actions">
+        <a href="#stage-2" class="btn btn-primary">完成偵查！前往關卡二：句子魔法師 ↓</a>
+      </div>
+    </section>
+
+    <!-- =====================================
+         關卡二【句子魔法師】：病句急救與句型仿作
+         ===================================== -->
+    <section class="stage-section" id="stage-2">
+      <div class="stage-header">
+        <div>
+          <span class="stage-label-tag">關卡二｜句子魔法師</span>
+          <h2 class="stage-title">病句急救站與句型仿作</h2>
+          <p class="stage-desc">作文常常寫「我很緊張、他很冷靜」嗎？點擊翻牌卡把流水帳升級為畫面感佳句，再用兩大句型造出屬於自己的句子！</p>
+        </div>
+      </div>
+
+      <div class="teacher-box">
+        <div class="teacher-avatar" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="70" height="70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 114 C22 86, 36 78, 60 78 C84 78, 98 86, 98 114 Z" fill="var(--svg-sweater)" stroke="var(--outline)" stroke-width="2.5"/>
+            <path d="M46 78 L60 108 L74 78 Z" fill="var(--svg-shirt)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="35" y="29" width="50" height="46" rx="22" fill="var(--svg-skin)" stroke="var(--outline)" stroke-width="2.5"/>
+            <path d="M37 32 C37 16, 48 11, 60 11 C72 11, 83 16, 83 32 Z" fill="var(--svg-hat)" stroke="var(--outline)" stroke-width="2.5"/>
+            <rect x="36" y="28" width="48" height="6" rx="3" fill="var(--svg-hat-trim)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="48" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="72" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="48" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <circle cx="72" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <line x1="56.5" y1="51" x2="63.5" y2="51" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <path d="M54 63 Q60 68 66 63" fill="none" stroke="var(--outline)" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="teacher-bubble">
+          <span class="teacher-name">孔明老師點撥</span>
+          <p class="teacher-text" id="stage2-teacher-msg">點一點下方的「病句急救翻牌卡」，看看四字詞語和神態對比怎麼讓句子瞬間發光！寫完造句後，還能一鍵傳送到關卡三大綱喔！</p>
+        </div>
+      </div>
+
+      <!-- 2A: 翻牌卡 -->
+      <div>
+        <div class="sub-block-title">
+          <h3><span class="step-chip">任務 2A</span> 病句急救翻牌卡：點擊卡片見證魔法變身</h3>
+          <span class="goal-pill gold" id="flip-counter">已翻閱 0 / 4 張魔法卡</span>
+        </div>
+        <div class="flip-grid" id="flip-grid"></div>
+      </div>
+
+      <!-- 2B: 填空造句機 -->
+      <div>
+        <div class="sub-block-title">
+          <h3><span class="step-chip">任務 2B</span> 必殺句型填空造句機</h3>
+        </div>
+        <div class="builder-grid">
+          <!-- 假設複句 -->
+          <div class="builder-panel">
+            <div>
+              <span class="goal-pill vermilion">句型武器 1：假設複句（如果……就……）</span>
+              <p class="para-hint" style="margin-top: var(--space-xs);">課文原句：「<strong>如果</strong>我是司馬懿，<strong>就</strong>不會輕率的退兵啊！」</p>
+            </div>
+            <div class="preset-row">
+              <span class="field-label">靈感範本：</span>
+              <button type="button" class="preset-btn" onclick="applyIfPreset(0)">演講忘詞</button>
+              <button type="button" class="preset-btn" onclick="applyIfPreset(1)">比賽落後</button>
+              <button type="button" class="preset-btn" onclick="applyIfPreset(2)">考試卡關</button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="if-cond">如果（遇到什麼困難或突發情況）：</label>
+              <input type="text" id="if-cond" class="text-input" oninput="updateSentenceBuilders()" placeholder="例如：未來我又遇到上台演講突然忘詞的狀況">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="if-res">就（我會怎麼冷靜應對與改變）：</label>
+              <input type="text" id="if-res" class="text-input" oninput="updateSentenceBuilders()" placeholder="例如：學習孔明氣定神閒的態度，先深呼吸再接續內容">
+            </div>
+            <div class="preview-scroll" id="if-preview">如果……，就……。</div>
+            <div class="writer-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="sendSentenceToOutline('if')">送入關卡三第 4 段大綱</button>
+              <span class="inline-toast" id="if-toast"></span>
+            </div>
+          </div>
+
+          <!-- 設問修辭 -->
+          <div class="builder-panel">
+            <div>
+              <span class="goal-pill blue">句型武器 2：設問修辭（難道……嗎？）</span>
+              <p class="para-hint" style="margin-top: var(--space-xs);">課文原句：「如此一來，能不被司馬懿捉住<strong>嗎</strong>？」</p>
+            </div>
+            <div class="preset-row">
+              <span class="field-label">靈感範本：</span>
+              <button type="button" class="preset-btn" onclick="applyRhetPreset(0)">面臨失敗</button>
+              <button type="button" class="preset-btn" onclick="applyRhetPreset(1)">遇見難題</button>
+              <button type="button" class="preset-btn" onclick="applyRhetPreset(2)">團隊起爭執</button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="rhet-sit">面對（什麼危機或挑戰時）：</label>
+              <input type="text" id="rhet-sit" class="text-input" oninput="updateSentenceBuilders()" placeholder="例如：突如其來的挫折">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="rhet-q">難道要（消極或慌張的錯誤做法）嗎？</label>
+              <input type="text" id="rhet-q" class="text-input" oninput="updateSentenceBuilders()" placeholder="例如：像掉劍的人一樣固執慌張">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="rhet-ans">不！我一定要（積極冷靜的做法）：</label>
+              <input type="text" id="rhet-ans" class="text-input" oninput="updateSentenceBuilders()" placeholder="例如：冷靜思考、靈活變通，找出解決方法！">
+            </div>
+            <div class="preview-scroll" id="rhet-preview">面對……時，難道要……嗎？不！我一定要……。</div>
+            <div class="writer-actions">
+              <button type="button" class="btn btn-blue btn-sm" onclick="sendSentenceToOutline('rhet')">送入關卡三第 4 段大綱</button>
+              <span class="inline-toast" id="rhet-toast"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="writer-actions">
+        <a href="#stage-3" class="btn btn-primary">句型修練完成！前往關卡三：靈感百寶箱 ↓</a>
+      </div>
+    </section>
+
+    <!-- =====================================
+         關卡三【靈感百寶箱】：互動式寫作大綱產生器
+         ===================================== -->
+    <section class="stage-section" id="stage-3">
+      <div class="stage-header">
+        <div>
+          <span class="stage-label-tag">關卡三｜靈感百寶箱</span>
+          <h2 class="stage-title">互動式寫作大綱產生器：《一則故事的省思》</h2>
+          <p class="stage-desc">掌握「讀故事 ➔ 理意涵 ➔ 省自己 ➔ 立行動」四段式架構。先點選要編輯的段落，再點擊右側（或下方）百寶箱好詞佳句，一鍵組裝作文藍圖！</p>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="syncToWriterEditor()">一鍵匯入關卡四作文紙</button>
+      </div>
+
+      <div class="teacher-box">
+        <div class="teacher-avatar" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="70" height="70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 114 C22 86, 36 78, 60 78 C84 78, 98 86, 98 114 Z" fill="var(--svg-sweater)" stroke="var(--outline)" stroke-width="2.5"/>
+            <path d="M46 78 L60 108 L74 78 Z" fill="var(--svg-shirt)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="35" y="29" width="50" height="46" rx="22" fill="var(--svg-skin)" stroke="var(--outline)" stroke-width="2.5"/>
+            <path d="M37 32 C37 16, 48 11, 60 11 C72 11, 83 16, 83 32 Z" fill="var(--svg-hat)" stroke="var(--outline)" stroke-width="2.5"/>
+            <rect x="36" y="28" width="48" height="6" rx="3" fill="var(--svg-hat-trim)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="48" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="72" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="48" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <circle cx="72" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <line x1="56.5" y1="51" x2="63.5" y2="51" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <path d="M54 63 Q60 68 66 63" fill="none" stroke="var(--outline)" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="teacher-bubble">
+          <span class="teacher-name">孔明老師寫作秘笈</span>
+          <p class="teacher-text" id="stage3-teacher-msg">記住口訣：「故事不用多，省思才是歌！」第一段用三、四句講完故事就好，把最精彩的篇幅留給第三段「生活反省」與第四段「行動改變」！</p>
+        </div>
+      </div>
+
+      <div class="outline-workspace">
+        <!-- 四段式大綱格 -->
+        <div class="outline-stack">
+          <!-- 第一段 -->
+          <div class="para-card is-target" id="para-card-1">
+            <div class="para-header">
+              <div class="para-title-group">
+                <span class="para-num">1</span>
+                <label class="field-label" for="outline-p1">第一段：讀故事（簡述內容）</label>
+              </div>
+              <button type="button" class="target-pill" onclick="selectOutlineTarget(1)">目前插入目標</button>
+            </div>
+            <p class="para-hint">用 3～4 句話說清楚主角、遇到的困難與結果（不寫流水帳）。</p>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="fillStoryStarter('kongming')">套用《空城計》簡述</button>
+              <button type="button" class="preset-btn" onclick="fillStoryStarter('sword')">套用《刻舟求劍》簡述</button>
+            </div>
+            <textarea id="outline-p1" class="text-area" rows="3" onfocus="selectOutlineTarget(1)" oninput="handleOutlineInput()" placeholder="在《空城計》這則故事中，……"></textarea>
+          </div>
+
+          <!-- 第二段 -->
+          <div class="para-card" id="para-card-2">
+            <div class="para-header">
+              <div class="para-title-group">
+                <span class="para-num">2</span>
+                <label class="field-label" for="outline-p2">第二段：理意涵（理解故事寓意）</label>
+              </div>
+              <button type="button" class="target-pill" onclick="selectOutlineTarget(2)">點此設為插入目標</button>
+            </div>
+            <p class="para-hint">點出故事蘊藏的道理（例如：臨危不亂、知彼知己、不可拘泥固執）。</p>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="fillMeaningStarter()">套用寓意引導句</button>
+            </div>
+            <textarea id="outline-p2" class="text-area" rows="3" onfocus="selectOutlineTarget(2)" oninput="handleOutlineInput()" placeholder="這則故事告訴我們一個深刻的道理：……"></textarea>
+          </div>
+
+          <!-- 第三段 -->
+          <div class="para-card" id="para-card-3">
+            <div class="para-header">
+              <div class="para-title-group">
+                <span class="para-num">3</span>
+                <label class="field-label" for="outline-p3">第三段：省自己（連結生活經驗與反省）</label>
+              </div>
+              <button type="button" class="target-pill" onclick="selectOutlineTarget(3)">點此設為插入目標</button>
+            </div>
+            <p class="para-hint">回想自己緊張、慌張或不知變通的生活經驗，和故事主角做對比。</p>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="fillReflectStarter()">套用生活省思引導句</button>
+            </div>
+            <textarea id="outline-p3" class="text-area" rows="4" onfocus="selectOutlineTarget(3)" oninput="handleOutlineInput()" placeholder="回想我自己，也曾有過類似的經驗。記得有一次……"></textarea>
+          </div>
+
+          <!-- 第四段 -->
+          <div class="para-card" id="para-card-4">
+            <div class="para-header">
+              <div class="para-title-group">
+                <span class="para-num">4</span>
+                <label class="field-label" for="outline-p4">第四段：立行動（未來的期許與改變）</label>
+              </div>
+              <button type="button" class="target-pill" onclick="selectOutlineTarget(4)">點此設為插入目標</button>
+            </div>
+            <p class="para-hint">融入「如果……就……」假設複句與「難道……嗎？」設問修辭，寫出具體改變。</p>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="importBuilderSentences()">帶入關卡二造好的句子</button>
+            </div>
+            <textarea id="outline-p4" class="text-area" rows="4" onfocus="selectOutlineTarget(4)" oninput="handleOutlineInput()" placeholder="如果未來我又遇到……，難道……嗎？我一定要……"></textarea>
+          </div>
+        </div>
+
+        <!-- 側邊欄：本課好詞佳句百寶箱 -->
+        <aside class="word-bank-panel" aria-label="本課好詞佳句百寶箱">
+          <div>
+            <h3 style="font-size: 1.125rem;">本課好詞佳句百寶箱</h3>
+            <p class="para-hint">選擇目標段落後，點擊下方詞句即可一鍵插入大綱中！</p>
+          </div>
+
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-xs);">選擇插入段落：</div>
+            <div class="target-selector-row">
+              <button type="button" class="target-seg-btn active" id="seg-btn-1" onclick="selectOutlineTarget(1)">第一段</button>
+              <button type="button" class="target-seg-btn" id="seg-btn-2" onclick="selectOutlineTarget(2)">第二段</button>
+              <button type="button" class="target-seg-btn" id="seg-btn-3" onclick="selectOutlineTarget(3)">第三段</button>
+              <button type="button" class="target-seg-btn" id="seg-btn-4" onclick="selectOutlineTarget(4)">第四段</button>
+            </div>
+          </div>
+
+          <div class="inline-toast" id="word-bank-toast" aria-live="polite">目前目標：第一段（讀故事）</div>
+
+          <div>
+            <div class="bank-group-title">神態與情緒四字詞語</div>
+            <div class="word-chip-list">
+              <button type="button" class="word-chip" onclick="insertWordToOutline('驚慌失措')">+ 驚慌失措</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('氣定神閒')">+ 氣定神閒</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('旁若無人')">+ 旁若無人</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('沉著冷靜')">+ 沉著冷靜</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('驚魂未定')">+ 驚魂未定</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('撫掌而笑')">+ 撫掌而笑</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('神機妙算')">+ 神機妙算</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="bank-group-title">策略與經典詞語</div>
+            <div class="word-chip-list">
+              <button type="button" class="word-chip" onclick="insertWordToOutline('以備不時之需')">+ 以備不時之需</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('臨危不亂')">+ 臨危不亂</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('故布疑陣')">+ 故布疑陣</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('迫不得已')">+ 迫不得已</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('一探究竟')">+ 一探究竟</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('蜂擁而來')">+ 蜂擁而來</button>
+              <button type="button" class="word-chip" onclick="insertWordToOutline('知彼知己，百戰不殆')">+ 知彼知己，百戰不殆</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="bank-group-title">寫作思路與修辭金句</div>
+            <div class="word-chip-list">
+              <button type="button" class="word-chip phrase" onclick="insertWordToOutline('故事中孔明的表現，讓我想到……')">+ 故事中孔明的表現，讓我想到……</button>
+              <button type="button" class="word-chip phrase" onclick="insertWordToOutline('假如我面臨到突發的危機，我會先穩定心情。')">+ 假如我面臨到突發的危機，我會先穩定心情。</button>
+              <button type="button" class="word-chip phrase" onclick="insertWordToOutline('這個故事讓我學會了臨危不亂的道理，我會……')">+ 這個故事讓我學會了臨危不亂的道理，我會……</button>
+              <button type="button" class="word-chip phrase" onclick="insertWordToOutline('如果未來我又遇到令人驚慌失措的狀況，我就……')">+ 如果未來我又遇到令人驚慌失措的狀況，我就……</button>
+              <button type="button" class="word-chip phrase" onclick="insertWordToOutline('面對挑戰時，難道我們要繼續手足無措嗎？不！')">+ 面對挑戰時，難道我們要繼續手足無措嗎？不！</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="writer-actions">
+        <a href="#stage-4" class="btn btn-primary" onclick="syncToWriterEditor()">大綱完成了！載入關卡四並開始寫作 ↓</a>
+      </div>
+    </section>
+
+    <!-- =====================================
+         關卡四【小小作家誕生】：作文實作與自我檢核室
+         ===================================== -->
+    <section class="stage-section" id="stage-4">
+      <div class="stage-header">
+        <div>
+          <span class="stage-label-tag">關卡四｜小小作家誕生</span>
+          <h2 class="stage-title">作文實作與自我檢核室：《一則故事的省思》</h2>
+          <p class="stage-desc">把關卡三的寫作大綱擴寫成一篇結構完整、情感真摯的好文章，並完成右方「寫作自評表」三大檢核！</p>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="syncToWriterEditor()">從關卡三載入大綱草稿</button>
+      </div>
+
+      <div class="teacher-box">
+        <div class="teacher-avatar" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="70" height="70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 114 C22 86, 36 78, 60 78 C84 78, 98 86, 98 114 Z" fill="var(--svg-sweater)" stroke="var(--outline)" stroke-width="2.5"/>
+            <path d="M46 78 L60 108 L74 78 Z" fill="var(--svg-shirt)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="35" y="29" width="50" height="46" rx="22" fill="var(--svg-skin)" stroke="var(--outline)" stroke-width="2.5"/>
+            <path d="M37 32 C37 16, 48 11, 60 11 C72 11, 83 16, 83 32 Z" fill="var(--svg-hat)" stroke="var(--outline)" stroke-width="2.5"/>
+            <rect x="36" y="28" width="48" height="6" rx="3" fill="var(--svg-hat-trim)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="48" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="72" cy="51" r="3" fill="var(--svg-hair)"/>
+            <circle cx="48" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <circle cx="72" cy="51" r="8.5" fill="none" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <line x1="56.5" y1="51" x2="63.5" y2="51" stroke="var(--svg-glasses)" stroke-width="2.6"/>
+            <path d="M54 63 Q60 68 66 63" fill="none" stroke="var(--outline)" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="teacher-bubble">
+          <span class="teacher-name">孔明老師加油站</span>
+          <p class="teacher-text" id="stage4-teacher-msg">寫作時記得每段開頭空兩格（可以用上方的「換行空兩格」按鈕）。寫完後對照右邊的自評表檢查，完成三項就可以領取「小小作家認證印章」喔！</p>
+        </div>
+      </div>
+
+      <!-- Live Metrics -->
+      <div class="writer-metrics">
+        <div class="metric-tile">
+          <div class="metric-label">實時字數統計（不含空白）</div>
+          <div class="metric-value" id="metric-chars">0 字</div>
+        </div>
+        <div class="metric-tile gold">
+          <div class="metric-label">目前已寫段落數</div>
+          <div class="metric-value" id="metric-paras">0 / 4 段</div>
+        </div>
+        <div class="metric-tile blue">
+          <div class="metric-label">自我檢核完成度</div>
+          <div class="metric-value" id="metric-checks">0 / 3 項</div>
+        </div>
+      </div>
+
+      <div class="writer-layout">
+        <!-- 作文撰寫區 -->
+        <div class="editor-sheet">
+          <div class="field-group">
+            <label class="field-label" for="author-name">小作家署名（選填，複製全文時會一併附上）：</label>
+            <input type="text" id="author-name" class="text-input" oninput="handleEssayInput()" placeholder="例如：六年甲班 諸葛小明">
+          </div>
+
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-xs);">平板寫作標點符號快捷列：</div>
+            <div class="punct-bar">
+              <button type="button" class="punct-btn" onclick="insertEssayText('\n　　')">換行空兩格</button>
+              <button type="button" class="punct-btn" onclick="insertEssayText('，')">，</button>
+              <button type="button" class="punct-btn" onclick="insertEssayText('。')">。</button>
+              <button type="button" class="punct-btn" onclick="insertEssayText('！')">！</button>
+              <button type="button" class="punct-btn" onclick="insertEssayText('？')">？</button>
+              <button type="button" class="punct-btn" onclick="insertEssayText('「')">「</button>
+              <button type="button" class="punct-btn" onclick="insertEssayText('」')">」</button>
+              <button type="button" class="punct-btn" onclick="insertEssayText('：')">：</button>
+              <button type="button" class="punct-btn" onclick="insertEssayText('……')">……</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="essay-body">作文題目：《一則故事的省思》</label>
+            <textarea id="essay-body" class="essay-textarea" oninput="handleEssayInput()" placeholder="　　在《空城計》這則故事中，……（建議先點右上「從關卡三載入大綱草稿」，再依四段內容慢慢擴寫潤飾！）"></textarea>
+          </div>
+
+          <div class="writer-actions">
+            <button type="button" class="btn btn-primary" onclick="copyFullEssay()">一鍵複製全文</button>
+            <button type="button" class="btn btn-blue" onclick="downloadEssayTxt()">下載作文 (.txt)</button>
+            <button type="button" class="btn btn-secondary" id="reset-essay-btn" onclick="resetEssayTwoStep(this)">重置作文</button>
+            <span class="inline-toast" id="essay-action-toast" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- 右側：自我檢核表與大綱參考 -->
+        <div class="checklist-card">
+          <div>
+            <h3 style="font-size: 1.125rem;">寫作自我檢核室</h3>
+            <p class="para-hint">寫完文章後，請逐項檢查並點擊勾選：</p>
+          </div>
+
+          <button type="button" class="check-item-btn" id="chk-btn-0" aria-pressed="false" onclick="toggleSelfCheck(0)">
+            <span class="check-box-icon" id="chk-icon-0" aria-hidden="true"></span>
+            <span>
+              <strong>1. 簡述故事與寓意</strong><br>
+              <span class="para-hint">能簡潔寫出故事內容（不寫流水帳），並點出核心道理。</span>
+            </span>
+          </button>
+
+          <button type="button" class="check-item-btn" id="chk-btn-1" aria-pressed="false" onclick="toggleSelfCheck(1)">
+            <span class="check-box-icon" id="chk-icon-1" aria-hidden="true"></span>
+            <span>
+              <strong>2. 連結生活經驗深刻省思</strong><br>
+              <span class="para-hint">能將故事與自己的生活經驗連結，寫出真實的反省思考。</span>
+            </span>
+          </button>
+
+          <button type="button" class="check-item-btn" id="chk-btn-2" aria-pressed="false" onclick="toggleSelfCheck(2)">
+            <span class="check-box-icon" id="chk-icon-2" aria-hidden="true"></span>
+            <span>
+              <strong>3. 運用假設句寫出具體行動期許</strong><br>
+              <span class="para-hint">能運用「如果……就……」或設問修辭，寫出未來具體做法。</span>
+            </span>
+          </button>
+
+          <div class="master-seal-banner hidden" id="master-seal-banner">
+            <div class="seal-stamp" aria-hidden="true">神機妙算</div>
+            <div>
+              <strong style="color: var(--primary);">小小作家認證達成！</strong>
+              <p class="para-hint" style="margin-top: 2px;">你已完成結構完整、省思深刻的《一則故事的省思》，快點擊「一鍵複製全文」交給老師或貼到學習單吧！</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-xs);">關卡三大綱即時對照：</div>
+            <div class="outline-preview-box" id="outline-live-preview">
+              <p class="para-hint">尚未填寫關卡三大綱，填寫後這裡會同步顯示參考筆記。</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-xs);">快速補字好詞（點擊插入游標處）：</div>
+            <div class="word-chip-list">
+              <button type="button" class="word-chip" onclick="insertEssayText('氣定神閒')">+ 氣定神閒</button>
+              <button type="button" class="word-chip" onclick="insertEssayText('驚慌失措')">+ 驚慌失措</button>
+              <button type="button" class="word-chip" onclick="insertEssayText('旁若無人')">+ 旁若無人</button>
+              <button type="button" class="word-chip" onclick="insertEssayText('沉著冷靜')">+ 沉著冷靜</button>
+              <button type="button" class="word-chip" onclick="insertEssayText('以備不時之需')">+ 以備不時之需</button>
+              <button type="button" class="word-chip" onclick="insertEssayText('神機妙算')">+ 神機妙算</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>教材依據：國民小學國語六上第三單元第九課《空城計》（改寫自羅貫中《三國演義》第九十五回）、習作第九課與學習地圖三《一則故事的省思》。</span>
+      <span>《空城計》讀寫小作家特訓營</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================
+       DATA & CONSTANTS
+       ========================= */
+    const CLUE_DATA = [
+      {
+        id: `c1`,
+        quote: `孔明傳令，要將士「藏好所有旗幟」。`,
+        type: `internal`,
+        explain: `【對內穩定軍心】收起顯眼的軍旗，避免敵軍遠望時發現兵力單薄，也能安定城內部署。`
+      },
+      {
+        id: `c2`,
+        quote: `命令士兵「把四座城門全都打開」。`,
+        type: `external`,
+        explain: `【對外故布疑陣】大敵當前卻反常大開城門，讓生性謹慎的司馬懿懷疑城裡必定設有埋伏。`
+      },
+      {
+        id: `c3`,
+        quote: `各人「堅守崗位，不得隨意走動或高聲喧鬧」。`,
+        type: `internal`,
+        explain: `【對內穩定軍心】維持嚴明紀律，防止城內文官與士兵因恐慌而四處奔逃、洩漏軍情。`
+      },
+      {
+        id: `c4`,
+        quote: `每座城門由二十名士兵「扮作百姓，負責清掃街道」。`,
+        type: `external`,
+        explain: `【對外故布疑陣】士兵偽裝成百姓低頭灑掃、旁若無人，營造出和平常一樣毫無戒備的假象。`
+      },
+      {
+        id: `c5`,
+        quote: `下達嚴令：「如果有違抗軍令者，立即處死。」`,
+        type: `internal`,
+        explain: `【對內穩定軍心】在生死關頭頒布重令，以軍法展現最高威信，徹底避免軍心潰散。`
+      },
+      {
+        id: `c6`,
+        quote: `孔明「端坐在城門上的樓臺，氣定神閒的薰著香、彈著琴」。`,
+        type: `external`,
+        explain: `【對外故布疑陣】展現胸有成竹的大將之風，徹底動搖司馬懿的判斷力，使魏軍不敢輕舉妄動。`
+      }
+    ];
+
+    const CONTRAST_SCENES = {
+      crisis: {
+        insight: `寫作秘密：當司馬懿率領十五萬大軍殺來，城中只剩二千五百名士兵（兵力懸殊 1:60）。先寫「眾人嚇得驚慌失措」，正是為了反襯後面孔明登場時的沉著冷靜！`,
+        cards: [
+          {
+            name: `城中眾文官與士兵`,
+            mood: `驚慌失措`,
+            moodClass: `mood-panic`,
+            quote: `「一聽到這個消息，眾人全都嚇得驚慌失措。」`,
+            note: `面對敵軍壓境與身邊無大將的困境，眾人慌張得不知如何應對。`
+          },
+          {
+            name: `諸葛亮（孔明）`,
+            mood: `臨危不亂・快速布局`,
+            moodClass: `mood-calm`,
+            quote: `「孔明登上城門遠望，果然塵土沖天，魏軍分兩路正朝西城縣殺來。」`,
+            note: `內心雖知情勢萬分危急，卻立刻親自勘查軍情並頒布嚴令。`
+          },
+          {
+            name: `司馬懿（魏軍主帥）`,
+            mood: `志在必得・氣勢洶洶`,
+            moodClass: `mood-doubt`,
+            quote: `「司馬懿率領十五萬大軍，朝西城縣蜂擁而來。」`,
+            note: `兵力強大且剛攻下重地街亭，原以為西城縣垂手可得。`
+          }
+        ]
+      },
+      confront: {
+        insight: `寫作秘密：這是課文最經典的「神態對比」！孔明的「氣定神閒」、百姓的「旁若無人」，與先鋒的「不敢前進」、司馬懿的「猜忌多疑」形成強烈畫面張力。`,
+        cards: [
+          {
+            name: `諸葛亮（孔明）`,
+            mood: `氣定神閒`,
+            moodClass: `mood-calm`,
+            quote: `「果然見到孔明坐在城樓上，笑容滿面的薰香、彈琴。」`,
+            note: `外在極度從容優雅，其實是在進行高強度的心理攻防戰。`
+          },
+          {
+            name: `扮作百姓的士兵`,
+            mood: `旁若無人`,
+            moodClass: `mood-calm`,
+            quote: `「城門內外有二十多名百姓低頭灑掃，旁若無人。」`,
+            note: `聽從軍令、神態自然，完全不受大軍壓境的視線影響。`
+          },
+          {
+            name: `司馬懿與魏軍先鋒`,
+            mood: `猜忌多疑・猶豫不決`,
+            moodClass: `mood-doubt`,
+            quote: `「司馬懿笑而不信，於是止住三軍，親自坐上快馬一探究竟。」`,
+            note: `因為了解「諸葛亮平生謹慎」，反而落入自己多疑的推理陷阱。`
+          }
+        ]
+      },
+      retreat: {
+        insight: `寫作秘密：危機解除後，將士們「驚魂未定」的緊張，對照孔明「撫掌而笑」的如釋重負，讓讀者再次感受到「知彼知己，百戰不殆」的智慧！`,
+        cards: [
+          {
+            name: `諸葛亮（孔明）`,
+            mood: `撫掌而笑・如釋重負`,
+            moodClass: `mood-calm`,
+            quote: `「孔明見到魏軍遠去，撫掌而笑……我絕非想要冒險，實在是迫不得已呀！」`,
+            note: `不僅成功退敵，還早已派關興、張苞在北方山路埋伏，展現神機妙算。`
+          },
+          {
+            name: `城中將士們`,
+            mood: `驚魂未定 ➔ 驚嘆折服`,
+            moodClass: `mood-panic`,
+            quote: `「眾人聽了全都驚嘆折服，高聲說：『丞相神機妙算，真是神鬼莫測呀！』」`,
+            note: `從驚嚇轉為敬佩，明白若當初棄城逃跑必定全軍覆沒。`
+          },
+          {
+            name: `司馬懿與司馬昭`,
+            mood: `謹慎撤退・反中伏兵`,
+            moodClass: `mood-doubt`,
+            quote: `「如今城門大開，必有埋伏。我軍如果進攻，必定中計。」`,
+            note: `雖然聰明謹慎，卻因太過猜疑而白白錯過勝利。`
+          }
+        ]
+      }
+    };
+
+    const MAGIC_CARDS = [
+      {
+        id: `m1`,
+        plain: `快上台演講了，大家都非常緊張，只有小美看起來很冷靜。`,
+        upgraded: `眼看就要上台演講了，後台的同學都嚇得<strong>驚慌失措</strong>，小美卻<strong>氣定神閒</strong>地整理講稿，展現大將之風。`,
+        tip: `魔法秘訣：用「驚慌失措」對比「氣定神閒」，取代「非常緊張、很冷靜」，畫面立刻鮮明！`
+      },
+      {
+        id: `m2`,
+        plain: `躲避球比賽落後時，大家都很害怕，隊長很鎮定地指揮大家。`,
+        upgraded: `面臨分數落後的危機，隊員們個個<strong>驚魂未定</strong>、不知所措，只有隊長<strong>沉著冷靜</strong>地喊話穩定軍心，大家才重新找回節奏。`,
+        tip: `魔法秘訣：先描寫「驚魂未定」的群體壓力，再突出「沉著冷靜」的領袖態度。`
+      },
+      {
+        id: `m3`,
+        plain: `下課時大家都在吵鬧，阿傑卻很專心在看自己的書，不理別人。`,
+        upgraded: `下課鐘聲一響，教室裡人聲鼎沸，阿傑卻坐在座位上<strong>旁若無人</strong>地專心閱讀，絲毫不受外界干擾。`,
+        tip: `魔法秘訣：運用成語「旁若無人」加上環境對比，讓人物專注的神態躍然紙上！`
+      },
+      {
+        id: `m4`,
+        plain: `爸爸叫我書包裡要放一把摺疊傘，這樣突然下雨時就能拿出來用。`,
+        upgraded: `爸爸總提醒我在書包裡放一把摺疊傘，<strong>以備不時之需</strong>，果然在今天午後雷陣雨時派上用場！`,
+        tip: `魔法秘訣：使用課本四字語詞「以備不時之需」，句子立刻簡潔又優雅！`
+      }
+    ];
+
+    const IF_PRESETS = [
+      {
+        cond: `未來我又遇到上台演講突然忘詞的突發狀況`,
+        res: `先深呼吸讓自己氣定神閒，再用自己的話從容接續內容，不會慌亂逃避`
+      },
+      {
+        cond: `班際大隊接力賽一開始落後了半圈`,
+        res: `像孔明一樣沉著冷靜地鼓勵隊友穩住節奏，尋找機會迎頭趕上`
+      },
+      {
+        cond: `考試時發現有一題特別難、一時想不出答案`,
+        res: `先跳過這題把會寫的題目完成，等心情穩定下來再回頭仔細推敲`
+      }
+    ];
+
+    const RHET_PRESETS = [
+      {
+        sit: `突如其來的挫折或失誤`,
+        q: `像「刻舟求劍」裡的人一樣只會拘泥固執`,
+        ans: `冷靜觀察環境變化，靈活變通找出解決辦法！`
+      },
+      {
+        sit: `上台發表或比賽的重大挑戰`,
+        q: `還沒開始就自己嚇得驚慌失措、想打退堂鼓`,
+        ans: `事前做好充分準備以備不時之需，勇敢面對挑戰！`
+      },
+      {
+        sit: `小組討論意見不合、氣氛緊張`,
+        q: `跟著大家大聲吵鬧、互相指責`,
+        ans: `學習孔明穩定軍心的態度，先傾聽彼此的想法再一起討論！`
+      }
+    ];
+
+    /* =========================
+       APP STATE
+       ========================= */
+    let appState = {
+      solvedClues: {},     // { c1: true, ... }
+      currentScene: `crisis`,
+      flippedCards: {},    // { m1: true, ... }
+      ifBuilder: { cond: ``, res: `` },
+      rhetBuilder: { sit: ``, q: ``, ans: `` },
+      activeOutlineTarget: 1,
+      outline: {
+        p1: ``,
+        p2: ``,
+        p3: ``,
+        p4: ``
+      },
+      authorName: ``,
+      essayBody: ``,
+      selfChecks: [false, false, false]
+    };
+
+    /* =========================
+       PERSISTENCE HELPERS
+       ========================= */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Safe fallback if host API is unavailable
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              solvedClues: saved.solvedClues && typeof saved.solvedClues === `object` ? saved.solvedClues : {},
+              currentScene: saved.currentScene || `crisis`,
+              flippedCards: saved.flippedCards && typeof saved.flippedCards === `object` ? saved.flippedCards : {},
+              ifBuilder: saved.ifBuilder && typeof saved.ifBuilder === `object` ? saved.ifBuilder : { cond: ``, res: `` },
+              rhetBuilder: saved.rhetBuilder && typeof saved.rhetBuilder === `object` ? saved.rhetBuilder : { sit: ``, q: ``, ans: `` },
+              activeOutlineTarget: Number(saved.activeOutlineTarget) || 1,
+              outline: saved.outline && typeof saved.outline === `object`
+                ? { p1: saved.outline.p1 || ``, p2: saved.outline.p2 || ``, p3: saved.outline.p3 || ``, p4: saved.outline.p4 || `` }
+                : { p1: ``, p2: ``, p3: ``, p4: `` },
+              authorName: typeof saved.authorName === `string` ? saved.authorName : ``,
+              essayBody: typeof saved.essayBody === `string` ? saved.essayBody : ``,
+              selfChecks: Array.isArray(saved.selfChecks) && saved.selfChecks.length === 3
+                ? saved.selfChecks.map(Boolean)
+                : [false, false, false]
+            };
+          }
+        }
+      } catch (err) {
+        // Start with default empty state
+      }
+    }
+
+    /* =========================
+       STAGE 1: CLUES & CONTRAST
+       ========================= */
+    function renderClues() {
+      const grid = document.getElementById(`clue-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = CLUE_DATA.map(function(item) {
+        const solved = Boolean(appState.solvedClues[item.id]);
+        const cardClass = solved
+          ? (item.type === `internal` ? `clue-card solved-internal` : `clue-card solved-external`)
+          : `clue-card`;
+
+        const intBtnClass = solved && item.type === `internal`
+          ? `clue-choice-btn is-correct-internal`
+          : `clue-choice-btn`;
+        const extBtnClass = solved && item.type === `external`
+          ? `clue-choice-btn is-correct-external`
+          : `clue-choice-btn`;
+
+        const feedbackHtml = solved
+          ? `<div class="clue-feedback">${item.explain}</div>`
+          : `<div class="clue-actions">
+               <button type="button" class="${intBtnClass}" onclick="answerClue('${item.id}', 'internal', this)">對內穩定軍心</button>
+               <button type="button" class="${extBtnClass}" onclick="answerClue('${item.id}', 'external', this)">對外故布疑陣</button>
+             </div>`;
+
+        return `
+          <div class="${cardClass}" id="card-${item.id}">
+            <div class="clue-quote">${item.quote}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      updateStrategyLists();
+      updateStageProgress();
+    }
+
+    function answerClue(id, guess, btn) {
+      const item = CLUE_DATA.find(function(c) { return c.id === id; });
+      if (!item) return;
+
+      const msgEl = document.getElementById(`stage1-teacher-msg`);
+      if (item.type === guess) {
+        appState.solvedClues[id] = true;
+        if (msgEl) {
+          msgEl.textContent = `好眼力！${item.explain}`;
+        }
+        renderClues();
+        saveState();
+      } else {
+        if (btn) {
+          btn.classList.add(`is-wrong`);
+          btn.textContent = `再想想喔！`;
+        }
+        if (msgEl) {
+          msgEl.textContent = guess === `internal`
+            ? `提示：這招是做給城外的司馬懿看的，還是給城內士兵聽的呢？再試一次！`
+            : `提示：這個命令是用來管好自己人，避免城內大亂喔！再試一次！`;
+        }
+      }
+    }
+
+    function revealAllClues() {
+      CLUE_DATA.forEach(function(c) {
+        appState.solvedClues[c.id] = true;
+      });
+      const msgEl = document.getElementById(`stage1-teacher-msg`);
+      if (msgEl) {
+        msgEl.textContent = `六條軍機已全部揭曉！寫作時記得學我「先安內、再對外」的層次感喔！`;
+      }
+      renderClues();
+      saveState();
+    }
+
+    function updateStrategyLists() {
+      const internalEl = document.getElementById(`list-internal`);
+      const externalEl = document.getElementById(`list-external`);
+      const solvedInternal = CLUE_DATA.filter(function(c) { return appState.solvedClues[c.id] && c.type === `internal`; });
+      const solvedExternal = CLUE_DATA.filter(function(c) { return appState.solvedClues[c.id] && c.type === `external`; });
+
+      if (internalEl) {
+        internalEl.innerHTML = solvedInternal.length
+          ? solvedInternal.map(function(c) { return `<li>${c.quote}</li>`; }).join(``)
+          : `<li class="para-hint">尚未解鎖線索，請點擊上方卡片分類。</li>`;
+      }
+      if (externalEl) {
+        externalEl.innerHTML = solvedExternal.length
+          ? solvedExternal.map(function(c) { return `<li>${c.quote}</li>`; }).join(``)
+          : `<li class="para-hint">尚未解鎖線索，請點擊上方卡片分類。</li>`;
+      }
+    }
+
+    function setContrastScene(sceneKey, btn) {
+      appState.currentScene = sceneKey;
+      const tabs = document.querySelectorAll(`.scene-tab`);
+      tabs.forEach(function(t) { t.classList.remove(`active`); });
+      if (btn) {
+        btn.classList.add(`active`);
+      } else {
+        const indexMap = { crisis: 0, confront: 1, retreat: 2 };
+        const idx = indexMap[sceneKey] || 0;
+        if (tabs[idx]) tabs[idx].classList.add(`active`);
+      }
+      renderContrastScene();
+      saveState();
+    }
+
+    function renderContrastScene() {
+      const scene = CONTRAST_SCENES[appState.currentScene] || CONTRAST_SCENES.crisis;
+      const grid = document.getElementById(`contrast-grid`);
+      const insight = document.getElementById(`contrast-insight`);
+      if (grid) {
+        grid.innerHTML = scene.cards.map(function(card, idx) {
+          return `
+            <button type="button" class="char-card ${idx === 0 ? `active` : ``}" onclick="highlightCharCard(this, '${card.name}', '${card.mood}')">
+              <div class="char-top">
+                <span class="char-name">${card.name}</span>
+                <span class="mood-badge ${card.moodClass}">${card.mood}</span>
+              </div>
+              <p class="clue-quote" style="font-size: 0.95rem;">${card.quote}</p>
+              <p class="para-hint">${card.note}</p>
+            </button>
+          `;
+        }).join(``);
+      }
+      if (insight) {
+        insight.textContent = scene.insight;
+      }
+    }
+
+    function highlightCharCard(btn, name, mood) {
+      document.querySelectorAll(`.char-card`).forEach(function(c) {
+        c.classList.remove(`active`);
+      });
+      if (btn) btn.classList.add(`active`);
+      const msgEl = document.getElementById(`stage1-teacher-msg`);
+      if (msgEl) {
+        msgEl.textContent = `你觀察到了「${name}」的神態關鍵詞：【${mood}】！寫作文時可以把這種神態反差寫進去喔！`;
+      }
+    }
+
+    /* =========================
+       STAGE 2: FLIP CARDS & SENTENCE BUILDER
+       ========================= */
+    function renderFlipCards() {
+      const grid = document.getElementById(`flip-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = MAGIC_CARDS.map(function(card) {
+        const flipped = Boolean(appState.flippedCards[card.id]);
+        return `
+          <button type="button" class="magic-card ${flipped ? `is-flipped` : ``}" onclick="toggleMagicCard('${card.id}')" aria-pressed="${flipped}">
+            <div>
+              <span class="magic-badge ${flipped ? `upgraded` : `plain`}">${flipped ? `魔法升級句` : `平淡急診句（點擊翻牌）`}</span>
+              <p class="magic-sentence" style="margin-top: var(--space-sm);">${flipped ? card.upgraded : card.plain}</p>
+            </div>
+            <div class="magic-tip">${flipped ? card.tip : `點一下施展讀寫魔法，看看課文詞語怎麼讓句子升級！`}</div>
+          </button>
+        `;
+      }).join(``);
+
+      updateStageProgress();
+    }
+
+    function toggleMagicCard(id) {
+      appState.flippedCards[id] = !appState.flippedCards[id];
+      const msgEl = document.getElementById(`stage2-teacher-msg`);
+      if (msgEl && appState.flippedCards[id]) {
+        msgEl.textContent = `變身成功！少用「很緊張、很冷靜」，改用四字詞語和神態動作，文章立刻就有畫面感！`;
+      }
+      renderFlipCards();
+      saveState();
+    }
+
+    function applyIfPreset(idx) {
+      const p = IF_PRESETS[idx];
+      if (!p) return;
+      const condEl = document.getElementById(`if-cond`);
+      const resEl = document.getElementById(`if-res`);
+      if (condEl) condEl.value = p.cond;
+      if (resEl) resEl.value = p.res;
+      updateSentenceBuilders();
+    }
+
+    function applyRhetPreset(idx) {
+      const p = RHET_PRESETS[idx];
+      if (!p) return;
+      const sitEl = document.getElementById(`rhet-sit`);
+      const qEl = document.getElementById(`rhet-q`);
+      const ansEl = document.getElementById(`rhet-ans`);
+      if (sitEl) sitEl.value = p.sit;
+      if (qEl) qEl.value = p.q;
+      if (ansEl) ansEl.value = p.ans;
+      updateSentenceBuilders();
+    }
+
+    function getBuiltIfSentence() {
+      const c = (appState.ifBuilder.cond || ``).trim();
+      const r = (appState.ifBuilder.res || ``).trim();
+      if (!c && !r) return ``;
+      return `如果${c || `……`}，就${r || `……`}。`;
+    }
+
+    function getBuiltRhetSentence() {
+      const s = (appState.rhetBuilder.sit || ``).trim();
+      const q = (appState.rhetBuilder.q || ``).trim();
+      const a = (appState.rhetBuilder.ans || ``).trim();
+      if (!s && !q && !a) return ``;
+      return `面對${s || `……`}時，難道要${q || `……`}嗎？不！我一定要${a || `……`}`;
+    }
+
+    function updateSentenceBuilders() {
+      const condEl = document.getElementById(`if-cond`);
+      const resEl = document.getElementById(`if-res`);
+      const sitEl = document.getElementById(`rhet-sit`);
+      const qEl = document.getElementById(`rhet-q`);
+      const ansEl = document.getElementById(`rhet-ans`);
+
+      appState.ifBuilder.cond = condEl ? condEl.value : ``;
+      appState.ifBuilder.res = resEl ? resEl.value : ``;
+      appState.rhetBuilder.sit = sitEl ? sitEl.value : ``;
+      appState.rhetBuilder.q = qEl ? qEl.value : ``;
+      appState.rhetBuilder.ans = ansEl ? ansEl.value : ``;
+
+      const ifPreview = document.getElementById(`if-preview`);
+      if (ifPreview) {
+        ifPreview.textContent = getBuiltIfSentence() || `如果……，就……。`;
+      }
+      const rhetPreview = document.getElementById(`rhet-preview`);
+      if (rhetPreview) {
+        rhetPreview.textContent = getBuiltRhetSentence() || `面對……時，難道要……嗎？不！我一定要……。`;
+      }
+      saveState();
+    }
+
+    function sendSentenceToOutline(kind) {
+      let sentence = ``;
+      let toastEl = null;
+      if (kind === `if`) {
+        sentence = getBuiltIfSentence();
+        toastEl = document.getElementById(`if-toast`);
+      } else {
+        sentence = getBuiltRhetSentence();
+        toastEl = document.getElementById(`rhet-toast`);
+      }
+
+      if (!sentence) {
+        if (toastEl) toastEl.textContent = `請先填寫內容或點選靈感範本喔！`;
+        return;
+      }
+
+      const p4El = document.getElementById(`outline-p4`);
+      const cur = appState.outline.p4.trim();
+      appState.outline.p4 = cur ? `${cur}\n${sentence}` : sentence;
+      if (p4El) p4El.value = appState.outline.p4;
+
+      if (toastEl) toastEl.textContent = `已送入關卡三第 4 段大綱！`;
+      const msgEl = document.getElementById(`stage2-teacher-msg`);
+      if (msgEl) {
+        msgEl.textContent = `寫得真有氣勢！「${sentence}」已經幫你收進關卡三第四段大綱囉！`;
+      }
+      renderOutlinePreview();
+      updateStageProgress();
+      saveState();
+    }
+
+    /* =========================
+       STAGE 3: OUTLINE GENERATOR & WORD BANK
+       ========================= */
+    function selectOutlineTarget(num) {
+      appState.activeOutlineTarget = num;
+      const names = {
+        1: `第一段（讀故事）`,
+        2: `第二段（理意涵）`,
+        3: `第三段（省自己）`,
+        4: `第四段（立行動）`
+      };
+
+      [1, 2, 3, 4].forEach(function(n) {
+        const card = document.getElementById(`para-card-${n}`);
+        const seg = document.getElementById(`seg-btn-${n}`);
+        if (card) {
+          card.classList.toggle(`is-target`, n === num);
+          const pill = card.querySelector(`.target-pill`);
+          if (pill) pill.textContent = n === num ? `目前插入目標` : `點此設為插入目標`;
+        }
+        if (seg) {
+          seg.classList.toggle(`active`, n === num);
+        }
+      });
+
+      const toast = document.getElementById(`word-bank-toast`);
+      if (toast) toast.textContent = `目前目標：${names[num] || `第一段`}`;
+      saveState();
+    }
+
+    function insertWordToOutline(text) {
+      const targetNum = appState.activeOutlineTarget || 1;
+      const textarea = document.getElementById(`outline-p${targetNum}`);
+      if (!textarea) return;
+
+      const start = typeof textarea.selectionStart === `number` ? textarea.selectionStart : textarea.value.length;
+      const end = typeof textarea.selectionEnd === `number` ? textarea.selectionEnd : textarea.value.length;
+      const val = textarea.value;
+      const nextVal = val.slice(0, start) + text + val.slice(end);
+      textarea.value = nextVal;
+      appState.outline[`p${targetNum}`] = nextVal;
+
+      const toast = document.getElementById(`word-bank-toast`);
+      if (toast) toast.textContent = `已將「${text}」加入第 ${targetNum} 段！`;
+
+      const msgEl = document.getElementById(`stage3-teacher-msg`);
+      if (msgEl) {
+        msgEl.textContent = `很棒！把「${text}」放入第 ${targetNum} 段後，記得把前後語句接順喔！`;
+      }
+
+      renderOutlinePreview();
+      updateStageProgress();
+      saveState();
+    }
+
+    function fillStoryStarter(which) {
+      const p1El = document.getElementById(`outline-p1`);
+      if (!p1El) return;
+      if (which === `kongming`) {
+        p1El.value = `在《空城計》這則故事中，街亭失守後，孔明城中只剩二千五百名士兵，卻面臨司馬懿十五萬大軍來襲。危急時刻，孔明命令士兵藏起旗幟、大開城門並扮作百姓掃街，自己則在城樓氣定神閒的彈琴，成功讓生性多疑的司馬懿撤兵。`;
+      } else {
+        p1El.value = `在《刻舟求劍》這則故事中，有個人渡江時不小心把寶劍掉進江裡，他卻只在移動的船舷上刻記號，等船靠岸後才從記號處下水尋找，結果當然怎麼也找不到遺失的寶劍。`;
+      }
+      selectOutlineTarget(1);
+      handleOutlineInput();
+    }
+
+    function fillMeaningStarter() {
+      const p2El = document.getElementById(`outline-p2`);
+      if (!p2El) return;
+      p2El.value = `這則故事告訴我們一個深刻的道理：當遇到突如其來的危機或問題時，我們應該保持沉著冷靜、隨機應變，而不是一味驚慌失措或拘泥固執。`;
+      selectOutlineTarget(2);
+      handleOutlineInput();
+    }
+
+    function fillReflectStarter() {
+      const p3El = document.getElementById(`outline-p3`);
+      if (!p3El) return;
+      p3El.value = `回想我自己，也曾有過類似的經驗。記得有一次……，當時的我驚慌失措，就像故事中緊張的眾人一樣，忘記先冷靜思考解決辦法。`;
+      selectOutlineTarget(3);
+      handleOutlineInput();
+    }
+
+    function importBuilderSentences() {
+      const ifS = getBuiltIfSentence();
+      const rhetS = getBuiltRhetSentence();
+      const p4El = document.getElementById(`outline-p4`);
+      if (!p4El) return;
+
+      const parts = [];
+      if (ifS) parts.push(ifS);
+      if (rhetS) parts.push(rhetS);
+
+      if (!parts.length) {
+        p4El.value = `如果未來我又遇到令人驚慌失措的挑戰，難道我要繼續手足無措嗎？不！我一定要學習孔明氣定神閒的態度，冷靜思考，靈活變通！`;
+      } else {
+        p4El.value = parts.join(`\n`);
+      }
+      selectOutlineTarget(4);
+      handleOutlineInput();
+    }
+
+    function handleOutlineInput() {
+      [1, 2, 3, 4].forEach(function(n) {
+        const el = document.getElementById(`outline-p${n}`);
+        if (el) appState.outline[`p${n}`] = el.value;
+      });
+      renderOutlinePreview();
+      updateStageProgress();
+      saveState();
+    }
+
+    function renderOutlinePreview() {
+      const box = document.getElementById(`outline-live-preview`);
+      if (!box) return;
+      const labels = [
+        { key: `p1`, title: `第一段（讀故事）` },
+        { key: `p2`, title: `第二段（理意涵）` },
+        { key: `p3`, title: `第三段（省自己）` },
+        { key: `p4`, title: `第四段（立行動）` }
+      ];
+
+      const filled = labels.filter(function(l) {
+        return (appState.outline[l.key] || ``).trim().length > 0;
+      });
+
+      if (!filled.length) {
+        box.innerHTML = `<p class="para-hint">尚未填寫關卡三大綱，填寫後這裡會同步顯示參考筆記。</p>`;
+        return;
+      }
+
+      box.innerHTML = filled.map(function(l) {
+        return `<div><strong>${l.title}：</strong><span>${escapeHtml(appState.outline[l.key])}</span></div>`;
+      }).join(``);
+    }
+
+    /* =========================
+       STAGE 4: ESSAY WRITER & SELF-CHECK
+       ========================= */
+    function syncToWriterEditor() {
+      const parts = [
+        appState.outline.p1,
+        appState.outline.p2,
+        appState.outline.p3,
+        appState.outline.p4
+      ]
+        .map(function(s) { return (s || ``).trim(); })
+        .filter(Boolean);
+
+      const toast = document.getElementById(`essay-action-toast`);
+      if (!parts.length) {
+        if (toast) toast.textContent = `關卡三的大綱還是空的喔！先去填寫大綱或點擊範本吧！`;
+        return;
+      }
+
+      const drafted = parts.map(function(p) { return `　　${p}`; }).join(`\n`);
+      const essayEl = document.getElementById(`essay-body`);
+      if (!essayEl) return;
+
+      if (!essayEl.value.trim()) {
+        essayEl.value = drafted;
+        if (toast) toast.textContent = `已匯入關卡三的四段大綱草稿！`;
+      } else {
+        essayEl.value = `${essayEl.value.trim()}\n\n${drafted}`;
+        if (toast) toast.textContent = `已將大綱附在現有文章後方！`;
+      }
+
+      handleEssayInput();
+    }
+
+    function insertEssayText(snippet) {
+      const textarea = document.getElementById(`essay-body`);
+      if (!textarea) return;
+      const start = typeof textarea.selectionStart === `number` ? textarea.selectionStart : textarea.value.length;
+      const end = typeof textarea.selectionEnd === `number` ? textarea.selectionEnd : textarea.value.length;
+      const val = textarea.value;
+      textarea.value = val.slice(0, start) + snippet + val.slice(end);
+      const nextPos = start + snippet.length;
+      textarea.focus();
+      textarea.setSelectionRange(nextPos, nextPos);
+      handleEssayInput();
+    }
+
+    function handleEssayInput() {
+      const nameEl = document.getElementById(`author-name`);
+      const bodyEl = document.getElementById(`essay-body`);
+      appState.authorName = nameEl ? nameEl.value : ``;
+      appState.essayBody = bodyEl ? bodyEl.value : ``;
+
+      updateWriterMetrics();
+      updateStageProgress();
+      saveState();
+    }
+
+    function countChineseAndTextChars(text) {
+      return (text || ``).replace(/[\s\u3000]/g, ``).length;
+    }
+
+    function countParagraphs(text) {
+      return (text || ``)
+        .split(/\n+/)
+        .map(function(line) { return line.trim(); })
+        .filter(function(line) { return line.length > 0; }).length;
+    }
+
+    function updateWriterMetrics() {
+      const charCount = countChineseAndTextChars(appState.essayBody);
+      const paraCount = countParagraphs(appState.essayBody);
+      const checkCount = appState.selfChecks.filter(Boolean).length;
+
+      const cEl = document.getElementById(`metric-chars`);
+      const pEl = document.getElementById(`metric-paras`);
+      const kEl = document.getElementById(`metric-checks`);
+
+      if (cEl) cEl.textContent = `${charCount} 字`;
+      if (pEl) pEl.textContent = `${paraCount} / 4 段`;
+      if (kEl) kEl.textContent = `${checkCount} / 3 項`;
+
+      const banner = document.getElementById(`master-seal-banner`);
+      const msgEl = document.getElementById(`stage4-teacher-msg`);
+      if (banner) {
+        const unlocked = checkCount === 3 && charCount >= 80;
+        banner.classList.toggle(`hidden`, !unlocked);
+        if (unlocked && msgEl) {
+          msgEl.textContent = `太厲害了！你已經完成 ${charCount} 字的精彩作品並通過所有自我檢核，榮獲「神機妙算小小作家」認證！`;
+        }
+      }
+    }
+
+    function toggleSelfCheck(idx) {
+      appState.selfChecks[idx] = !appState.selfChecks[idx];
+      renderSelfChecks();
+      updateWriterMetrics();
+      updateStageProgress();
+      saveState();
+    }
+
+    function renderSelfChecks() {
+      [0, 1, 2].forEach(function(idx) {
+        const btn = document.getElementById(`chk-btn-${idx}`);
+        const icon = document.getElementById(`chk-icon-${idx}`);
+        const active = Boolean(appState.selfChecks[idx]);
+        if (btn) btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        if (icon) icon.textContent = active ? `✓` : ``;
+      });
+    }
+
+    function buildFormattedEssayText() {
+      const author = (appState.authorName || ``).trim();
+      const body = (appState.essayBody || ``).trim();
+      const header = author ? `題目：一則故事的省思\n作者：${author}\n\n` : `題目：一則故事的省思\n\n`;
+      return header + body;
+    }
+
+    async function copyFullEssay() {
+      const toast = document.getElementById(`essay-action-toast`);
+      const body = (appState.essayBody || ``).trim();
+      if (!body) {
+        if (toast) toast.textContent = `作文內容還是空的喔，先寫幾句再複製吧！`;
+        return;
+      }
+
+      const fullText = buildFormattedEssayText();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(fullText);
+          if (toast) toast.textContent = `已複製全文到剪貼簿！`;
+          return;
+        }
+      } catch (err) {
+        // Fallback below
+      }
+
+      const temp = document.createElement(`textarea`);
+      temp.value = fullText;
+      temp.style.position = `fixed`;
+      temp.style.opacity = `0`;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand(`copy`);
+        if (toast) toast.textContent = `已複製全文到剪貼簿！`;
+      } catch (e) {
+        if (toast) toast.textContent = `請手動全選作文框內容複製。`;
+      }
+      document.body.removeChild(temp);
+    }
+
+    function downloadEssayTxt() {
+      const toast = document.getElementById(`essay-action-toast`);
+      const body = (appState.essayBody || ``).trim();
+      if (!body) {
+        if (toast) toast.textContent = `作文內容還是空的喔，先寫幾句再下載吧！`;
+        return;
+      }
+
+      const fullText = buildFormattedEssayText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: fullText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `一則故事的省思.txt`
+        });
+        if (toast) toast.textContent = `已開始下載「一則故事的省思.txt」！`;
+        return;
+      }
+
+      const blob = new Blob([fullText], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `一則故事的省思.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (toast) toast.textContent = `已開始下載「一則故事的省思.txt」！`;
+    }
+
+    function resetEssayTwoStep(btn) {
+      const toast = document.getElementById(`essay-action-toast`);
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `確定清空？再按一次確認`;
+        if (toast) toast.textContent = `提醒：再按一次會清空作文內容。`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `重置作文`;
+
+      const essayEl = document.getElementById(`essay-body`);
+      if (essayEl) essayEl.value = ``;
+      appState.essayBody = ``;
+      appState.selfChecks = [false, false, false];
+      renderSelfChecks();
+      updateWriterMetrics();
+      updateStageProgress();
+      saveState();
+      if (toast) toast.textContent = `已重置作文與自評項目，可以重新創作囉！`;
+    }
+
+    /* =========================
+       GLOBAL PROGRESS & UTILS
+       ========================= */
+    function updateStageProgress() {
+      const solvedCount = Object.keys(appState.solvedClues).filter(function(k) { return appState.solvedClues[k]; }).length;
+      const flippedCount = Object.keys(appState.flippedCards).filter(function(k) { return appState.flippedCards[k]; }).length;
+      const outlineCount = [1, 2, 3, 4].filter(function(n) {
+        return (appState.outline[`p${n}`] || ``).trim().length > 0;
+      }).length;
+      const charCount = countChineseAndTextChars(appState.essayBody);
+      const checkCount = appState.selfChecks.filter(Boolean).length;
+
+      const clueCounter = document.getElementById(`clue-counter`);
+      if (clueCounter) clueCounter.textContent = `已破解 ${solvedCount} / 6 條線索`;
+
+      const flipCounter = document.getElementById(`flip-counter`);
+      if (flipCounter) flipCounter.textContent = `已翻閱 ${flippedCount} / 4 張魔法卡`;
+
+      const s1 = document.getElementById(`status-stage-1`);
+      const s2 = document.getElementById(`status-stage-2`);
+      const s3 = document.getElementById(`status-stage-3`);
+      const s4 = document.getElementById(`status-stage-4`);
+
+      if (s1) s1.textContent = `線索 ${solvedCount} / 6`;
+      if (s2) s2.textContent = `翻牌 ${flippedCount} / 4`;
+      if (s3) s3.textContent = `大綱 ${outlineCount} / 4 段`;
+      if (s4) s4.textContent = `${charCount} 字・自評 ${checkCount} / 3`;
+
+      const n1 = document.getElementById(`nav-stage-1`);
+      const n2 = document.getElementById(`nav-stage-2`);
+      const n3 = document.getElementById(`nav-stage-3`);
+      const n4 = document.getElementById(`nav-stage-4`);
+
+      if (n1) n1.classList.toggle(`is-done`, solvedCount === 6);
+      if (n2) n2.classList.toggle(`is-done`, flippedCount === 4);
+      if (n3) n3.classList.toggle(`is-done`, outlineCount === 4);
+      if (n4) n4.classList.toggle(`is-done`, checkCount === 3 && charCount >= 80);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function hydrateInputsFromState() {
+      const ifCond = document.getElementById(`if-cond`);
+      const ifRes = document.getElementById(`if-res`);
+      const rhetSit = document.getElementById(`rhet-sit`);
+      const rhetQ = document.getElementById(`rhet-q`);
+      const rhetAns = document.getElementById(`rhet-ans`);
+      const p1 = document.getElementById(`outline-p1`);
+      const p2 = document.getElementById(`outline-p2`);
+      const p3 = document.getElementById(`outline-p3`);
+      const p4 = document.getElementById(`outline-p4`);
+      const author = document.getElementById(`author-name`);
+      const essay = document.getElementById(`essay-body`);
+
+      if (ifCond) ifCond.value = appState.ifBuilder.cond || ``;
+      if (ifRes) ifRes.value = appState.ifBuilder.res || ``;
+      if (rhetSit) rhetSit.value = appState.rhetBuilder.sit || ``;
+      if (rhetQ) rhetQ.value = appState.rhetBuilder.q || ``;
+      if (rhetAns) rhetAns.value = appState.rhetBuilder.ans || ``;
+
+      if (p1) p1.value = appState.outline.p1 || ``;
+      if (p2) p2.value = appState.outline.p2 || ``;
+      if (p3) p3.value = appState.outline.p3 || ``;
+      if (p4) p4.value = appState.outline.p4 || ``;
+
+      if (author) author.value = appState.authorName || ``;
+      if (essay) essay.value = appState.essayBody || ``;
+
+      const ifPreview = document.getElementById(`if-preview`);
+      if (ifPreview) ifPreview.textContent = getBuiltIfSentence() || `如果……，就……。`;
+
+      const rhetPreview = document.getElementById(`rhet-preview`);
+      if (rhetPreview) rhetPreview.textContent = getBuiltRhetSentence() || `面對……時，難道要……嗎？不！我一定要……。`;
+    }
+
+    async function initApp() {
+      await loadInitialState();
+      hydrateInputsFromState();
+      renderClues();
+      setContrastScene(appState.currentScene || `crisis`);
+      renderFlipCards();
+      selectOutlineTarget(appState.activeOutlineTarget || 1);
+      renderOutlinePreview();
+      renderSelfChecks();
+      updateWriterMetrics();
+      updateStageProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
